@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Pages here show live database data, so we keep the classic dynamic rendering model
+  // (pages use `export const dynamic = "force-dynamic"`).
   turbopack: {
     rules: {
       "*.css": {
