@@ -42,3 +42,7 @@ next-env.d.ts
 
 # keep the example env file in git
 !.env.example
+
+# reference files from the teacher/example, not part of the project
+/reference
+/submission

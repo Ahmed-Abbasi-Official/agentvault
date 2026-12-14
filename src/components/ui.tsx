@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 export function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="mb-6">
-      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+      <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
     </div>
   );
@@ -13,7 +13,7 @@ export function PageHeader({ title, subtitle }: { title: string; subtitle: strin
 
 export function Card({ title, children, action }: { title?: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
       {title && (
         <div className="mb-4 flex items-center justify-between gap-2">
           <h2 className="font-semibold">{title}</h2>

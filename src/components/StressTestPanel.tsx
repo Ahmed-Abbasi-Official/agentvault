@@ -56,7 +56,7 @@ export function StressTestPanel() {
 
       {report && (
         <div className="mt-4 rounded-lg border border-slate-200 p-4 dark:border-slate-700">
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <span className="font-medium">{report.title}</span>
             <span className={report.allPassed ? "font-semibold text-emerald-600" : "font-semibold text-red-600"}>
               {report.allPassed ? "ALL CHECKS PASSED" : "SOME CHECKS FAILED"} · {report.durationMs} ms
@@ -64,7 +64,7 @@ export function StressTestPanel() {
           </div>
           <ul className="space-y-1 text-sm">
             {report.checks.map((item) => (
-              <li key={item.name} className="flex gap-2">
+              <li key={item.name} className="flex flex-wrap gap-x-2">
                 <span>{item.passed ? "✅" : "❌"}</span>
                 <span>{item.name}</span>
                 <span className="text-slate-500 dark:text-slate-400">— {item.detail}</span>

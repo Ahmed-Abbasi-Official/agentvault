@@ -44,9 +44,9 @@ export default async function AuditLogPage() {
                   <th className="py-2">#</th>
                   <th>Time</th>
                   <th>Event</th>
-                  <th>Call</th>
-                  <th>Details</th>
-                  <th>Prev hash</th>
+                  <th className="hidden md:table-cell">Call</th>
+                  <th className="hidden sm:table-cell">Details</th>
+                  <th className="hidden lg:table-cell">Prev hash</th>
                   <th>Hash</th>
                 </tr>
               </thead>
@@ -54,13 +54,13 @@ export default async function AuditLogPage() {
                 {entries.map((entry) => (
                   <tr key={entry.seq} className={`${TABLE_ROW} align-top`}>
                     <td className="py-2 font-mono">{entry.seq}</td>
-                    <td className="whitespace-nowrap">{formatDateTime(entry.createdAt)}</td>
+                    <td className="pr-2 text-xs sm:text-sm sm:whitespace-nowrap">{formatDateTime(entry.createdAt)}</td>
                     <td className="font-medium">{entry.eventType}</td>
-                    <td className="font-mono">{entry.toolCallId ? shortId(entry.toolCallId) : "—"}</td>
-                    <td className="max-w-xs break-words font-mono text-xs text-slate-500 dark:text-slate-400">
+                    <td className="hidden font-mono md:table-cell">{entry.toolCallId ? shortId(entry.toolCallId) : "—"}</td>
+                    <td className="hidden max-w-xs break-all font-mono sm:table-cell text-xs text-slate-500 dark:text-slate-400">
                       {JSON.stringify(entry.payload)}
                     </td>
-                    <td className="font-mono text-xs text-slate-500 dark:text-slate-400">{shortHash(entry.prevHash)}</td>
+                    <td className="hidden font-mono text-xs text-slate-500 lg:table-cell dark:text-slate-400">{shortHash(entry.prevHash)}</td>
                     <td className="font-mono text-xs">{shortHash(entry.entryHash)}</td>
                   </tr>
                 ))}

@@ -14,7 +14,7 @@ export default async function DashboardPage() {
       <AutoRefresh everySeconds={5} />
       <PageHeader title="Dashboard" subtitle="Live view of every agent tool call passing through the gateway." />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         <StatCard label="Waiting for approval" value={statusCounts.pending_approval} />
         <StatCard label="Executed" value={statusCounts.executed} />
         <StatCard label="Blocked / refused" value={statusCounts.blocked} />
@@ -36,7 +36,7 @@ export default async function DashboardPage() {
               const reservedPercent = (budget.reservedCents / budget.dailyLimitCents) * 100;
               return (
                 <div key={budget.agentId}>
-                  <div className="mb-1 flex justify-between text-sm">
+                  <div className="mb-1 flex flex-col gap-0.5 text-sm sm:flex-row sm:justify-between">
                     <span className="font-medium">{budget.agentName}</span>
                     <span className="text-slate-500 dark:text-slate-400">
                       {formatDollars(budget.spentCents)} spent + {formatDollars(budget.reservedCents)} held of{" "}
@@ -67,22 +67,22 @@ export default async function DashboardPage() {
               <thead>
                 <tr className={TABLE_HEAD}>
                   <th className="py-2">Time</th>
-                  <th>Agent</th>
+                  <th className="hidden sm:table-cell">Agent</th>
                   <th>Tool</th>
-                  <th>Amount</th>
+                  <th className="pr-2">Amount</th>
                   <th>Status</th>
-                  <th>Reason</th>
+                  <th className="hidden md:table-cell">Reason</th>
                 </tr>
               </thead>
               <tbody>
                 {recentCalls.map((call) => (
                   <tr key={call.id} className={TABLE_ROW}>
-                    <td className="py-2 whitespace-nowrap">{formatDateTime(call.createdAt)}</td>
-                    <td>{call.agentName}</td>
-                    <td className="font-mono">{call.toolName}</td>
+                    <td className="py-2 pr-2 text-xs sm:text-sm sm:whitespace-nowrap">{formatDateTime(call.createdAt)}</td>
+                    <td className="hidden sm:table-cell">{call.agentName}</td>
+                    <td className="pr-2 font-mono text-xs sm:text-sm">{call.toolName}</td>
                     <td>{formatDollars(call.amountCents)}</td>
                     <td><StatusBadge status={call.status} /></td>
-                    <td className="text-slate-500 dark:text-slate-400">{call.decisionReason}</td>
+                    <td className="hidden text-slate-500 md:table-cell dark:text-slate-400">{call.decisionReason}</td>
                   </tr>
                 ))}
               </tbody>

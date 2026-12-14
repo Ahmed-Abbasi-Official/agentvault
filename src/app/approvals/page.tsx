@@ -25,9 +25,9 @@ export default async function ApprovalsPage() {
             {pending.map((approval) => (
               <div
                 key={approval.approvalId}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30"
+                className="flex flex-col gap-4 rounded-lg sm:flex-row sm:items-center sm:justify-between border border-amber-300 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/30"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="font-semibold">
                     <span className="font-mono">{approval.call.toolName}</span> · {formatDollars(approval.call.amountCents)}
                   </div>
@@ -35,7 +35,7 @@ export default async function ApprovalsPage() {
                     Agent <b>{approval.agentName}</b> · {formatDateTime(approval.requestedAt)}
                   </div>
                   <div className="text-sm text-slate-500 dark:text-slate-400">Why: {approval.call.decisionReason}</div>
-                  <pre className="mt-1 max-w-xl overflow-x-auto text-xs text-slate-500 dark:text-slate-400">
+                  <pre className="mt-1 max-w-full overflow-x-auto text-xs text-slate-500 dark:text-slate-400">
                     {JSON.stringify(approval.call.payload)}
                   </pre>
                 </div>
@@ -55,22 +55,22 @@ export default async function ApprovalsPage() {
               <thead>
                 <tr className={TABLE_HEAD}>
                   <th className="py-2">Decided</th>
-                  <th>Agent</th>
+                  <th className="hidden sm:table-cell">Agent</th>
                   <th>Tool</th>
-                  <th>Amount</th>
+                  <th className="pr-2">Amount</th>
                   <th>Decision</th>
-                  <th>By</th>
+                  <th className="hidden sm:table-cell">By</th>
                 </tr>
               </thead>
               <tbody>
                 {decided.map((approval) => (
                   <tr key={approval.approvalId} className={TABLE_ROW}>
-                    <td className="py-2 whitespace-nowrap">{approval.decidedAt && formatDateTime(approval.decidedAt)}</td>
-                    <td>{approval.agentName}</td>
-                    <td className="font-mono">{approval.call.toolName}</td>
+                    <td className="py-2 pr-2 text-xs sm:text-sm sm:whitespace-nowrap">{approval.decidedAt && formatDateTime(approval.decidedAt)}</td>
+                    <td className="hidden sm:table-cell">{approval.agentName}</td>
+                    <td className="pr-2 font-mono text-xs sm:text-sm">{approval.call.toolName}</td>
                     <td>{formatDollars(approval.call.amountCents)}</td>
                     <td><StatusBadge status={approval.approvalStatus} /></td>
-                    <td>{approval.decidedBy}</td>
+                    <td className="hidden sm:table-cell">{approval.decidedBy}</td>
                   </tr>
                 ))}
               </tbody>
